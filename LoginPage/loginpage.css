@@ -1,0 +1,158 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+  }
+  
+  body {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    overflow: hidden;
+    padding: 20px; /* helps on small screens */
+  }
+  
+  /* Floating animation background circles */
+  .circle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    animation: float 8s infinite ease-in-out;
+  }
+  
+  .circle:nth-child(1) {
+    width: 150px;
+    height: 150px;
+    top: 10%;
+    left: 20%;
+  }
+  
+  .circle:nth-child(2) {
+    width: 100px;
+    height: 100px;
+    bottom: 20%;
+    right: 25%;
+    animation-duration: 10s;
+  }
+  
+  .circle:nth-child(3) {
+    width: 200px;
+    height: 200px;
+    bottom: 10%;
+    left: 10%;
+    animation-duration: 12s;
+  }
+  
+  @keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-30px); }
+    100% { transform: translateY(0); }
+  }
+  
+  /* Login Box */
+  .login-box {
+    position: relative;
+    width: 350px;
+    max-width: 100%;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(15px);
+    animation: fadeIn 1.5s ease-in-out;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-50px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .login-box h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #fff;
+    font-size: 26px;
+  }
+  
+  .login-box .input-box {
+    margin-bottom: 20px;
+  }
+  
+  .login-box input {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    outline: none;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-size: 16px;
+    transition: 0.3s;
+  }
+  
+  .login-box input:focus {
+    background: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+  }
+  
+  .login-box button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #fff;
+    color: #764ba2;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.3s;
+  }
+  
+  .login-box button:hover {
+    transform: scale(1.05);
+    background: #f0f0f0;
+  }
+  
+  .login-box p {
+    margin-top: 15px;
+    text-align: center;
+    color: #fff;
+    font-size: 14px;
+  }
+  
+  .login-box p a {
+    color: #fff;
+    font-weight: bold;
+    text-decoration: none;
+  }
+  
+  .login-box p a:hover {
+    text-decoration: underline;
+  }
+  
+  /* 📱 Responsive Design */
+  @media (max-width: 480px) {
+    .login-box {
+      padding: 25px;
+      border-radius: 15px;
+    }
+  
+    .login-box h2 {
+      font-size: 22px;
+    }
+  
+    .login-box input, 
+    .login-box button {
+      padding: 10px;
+      font-size: 14px;
+    }
+  
+    .circle {
+      display: none; /* hide background circles on very small screens for better clarity */
+    }
+  }
+  
